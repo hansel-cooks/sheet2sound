@@ -68,3 +68,9 @@ was looked at on. Test writers = MUSCIMA++ v2 `testset-independent.txt` writers
   augmentation). Run stopped; checkpoint kept as models/cnn_baseline_run1_thick02.pt, log in
   results/cnn/run1_thick02/. Next runs: thickness augmentation off (thick_p=0), 12 epochs,
   patience 4. Decision based on validation data only; test set not loaded.
+- CNN run 2 (thick_p=0, 12 epochs max, patience 4): baseline best val macro-F1 0.747 (epoch 6,
+  early stop at 10); context best val macro-F1 0.803 on MUSCIMA++ (epoch 10 of 12).
+- App/deep-learning default = context CNN, chosen on MUSCIMA++ validation macro-F1 (0.803 vs
+  0.669 for the baseline CNN at its selected epoch) before any test number was looked at for the
+  choice. Test evaluation then run once per model (scripts/eval_classifiers.py, eval_muscima.py
+  --classifier ...). The SVM page-level re-run reproduced every published accuracy number exactly.

@@ -1,0 +1,42 @@
+CVC-MUSCIMA_W-12_N-04_D-ideal heads gt=147 tp=111 acc=167 t=6.1s
+CVC-MUSCIMA_W-12_N-11_D-ideal heads gt=213 tp=180 acc=223 t=4.2s
+CVC-MUSCIMA_W-12_N-19_D-ideal heads gt=134 tp=105 acc=140 t=4.3s
+CVC-MUSCIMA_W-13_N-02_D-ideal heads gt=133 tp=120 acc=177 t=9.3s
+CVC-MUSCIMA_W-13_N-03_D-ideal heads gt=154 tp=120 acc=184 t=6.6s
+CVC-MUSCIMA_W-13_N-16_D-ideal heads gt=168 tp=145 acc=226 t=7.9s
+CVC-MUSCIMA_W-15_N-10_D-ideal heads gt=235 tp=194 acc=245 t=7.1s
+CVC-MUSCIMA_W-15_N-14_D-ideal heads gt=132 tp=126 acc=181 t=4.2s
+CVC-MUSCIMA_W-15_N-15_D-ideal heads gt=134 tp=112 acc=150 t=6.3s
+CVC-MUSCIMA_W-28_N-05_D-ideal heads gt=152 tp=147 acc=246 t=8.2s
+CVC-MUSCIMA_W-28_N-08_D-ideal heads gt=171 tp=155 acc=248 t=9.9s
+CVC-MUSCIMA_W-28_N-09_D-ideal heads gt=134 tp=123 acc=180 t=3.7s
+CVC-MUSCIMA_W-30_N-06_D-ideal heads gt=107 tp=100 acc=173 t=9.3s
+CVC-MUSCIMA_W-30_N-13_D-ideal heads gt=117 tp=105 acc=165 t=6.8s
+CVC-MUSCIMA_W-30_N-17_D-ideal heads gt=190 tp=165 acc=214 t=11.4s
+CVC-MUSCIMA_W-31_N-01_D-ideal heads gt=157 tp=147 acc=232 t=6.2s
+CVC-MUSCIMA_W-31_N-07_D-ideal heads gt=157 tp=133 acc=200 t=5.1s
+CVC-MUSCIMA_W-31_N-18_D-ideal heads gt=188 tp=176 acc=257 t=12.2s
+CVC-MUSCIMA_W-39_N-12_D-ideal heads gt=188 tp=186 acc=237 t=12.8s
+CVC-MUSCIMA_W-39_N-20_D-ideal heads gt=276 tp=240 acc=313 t=10.3s
+test_pages                       20
+gt_noteheads                     3287
+candidate_recall                 0.9267
+candidates_per_gt_head           2.7137
+notehead_precision               0.6950
+notehead_recall                  0.8792
+notehead_f1                      0.7764
+duration_accuracy_matched        0.8988
+dot_accuracy_matched             0.9869
+dot_recall                       0.8607
+staff_assignment_accuracy        0.9875
+pitch_position_accuracy          0.9138
+pitch_position_within1           0.9797
+gt_tokens                        3165
+e2e_error_rate_full              0.3965
+e2e_error_rate_position          0.3223
+e2e_error_rate_duration          0.2607
+e2e_error_rate_pitchname         0.3716
+staff_count_exact_pages          1.0000
+mean_time_s                      7.5841
+mean_time_stage1_s               2.5728
+mean_time_stage2_s               4.9599

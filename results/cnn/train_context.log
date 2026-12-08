@@ -1,0 +1,14 @@
+mode=context datasets=['MUSCIMA++'] train=41590 val=6806 device=cpu threads=14
+ep  1 train loss 1.484 acc 0.232 F1 0.215 | val loss 0.989 acc 0.332 F1 0.354 {np.str_('MUSCIMA++'): 0.3540336261506058} | 159s
+ep  2 train loss 0.766 acc 0.453 F1 0.463 | val loss 0.957 acc 0.482 F1 0.570 {np.str_('MUSCIMA++'): 0.5696215384375056} | 160s
+ep  3 train loss 0.570 acc 0.578 F1 0.557 | val loss 0.873 acc 0.564 F1 0.606 {np.str_('MUSCIMA++'): 0.6061642716879079} | 165s
+ep  4 train loss 0.454 acc 0.649 F1 0.628 | val loss 0.572 acc 0.633 F1 0.652 {np.str_('MUSCIMA++'): 0.6516157506724765} | 163s
+ep  5 train loss 0.414 acc 0.684 F1 0.655 | val loss 0.526 acc 0.632 F1 0.646 {np.str_('MUSCIMA++'): 0.6462826566474896} | 163s
+ep  6 train loss 0.355 acc 0.718 F1 0.695 | val loss 0.769 acc 0.624 F1 0.678 {np.str_('MUSCIMA++'): 0.6784392973349205} | 163s
+ep  7 train loss 0.334 acc 0.737 F1 0.708 | val loss 0.469 acc 0.738 F1 0.708 {np.str_('MUSCIMA++'): 0.707765226584115} | 165s
+ep  8 train loss 0.282 acc 0.763 F1 0.748 | val loss 0.410 acc 0.722 F1 0.747 {np.str_('MUSCIMA++'): 0.7470683449274789} | 163s
+ep  9 train loss 0.266 acc 0.776 F1 0.759 | val loss 0.385 acc 0.767 F1 0.712 {np.str_('MUSCIMA++'): 0.7124149377072582} | 170s
+ep 10 train loss 0.252 acc 0.788 F1 0.777 | val loss 0.396 acc 0.799 F1 0.803 {np.str_('MUSCIMA++'): 0.8032917384742796} | 271s
+ep 11 train loss 0.240 acc 0.798 F1 0.790 | val loss 0.378 acc 0.789 F1 0.788 {np.str_('MUSCIMA++'): 0.7883377393328694} | 2368s
+ep 12 train loss 0.233 acc 0.800 F1 0.793 | val loss 0.360 acc 0.793 F1 0.787 {np.str_('MUSCIMA++'): 0.7870014615480877} | 309s
+best val macro-F1 0.8033 at epoch 10; saved C:\coding\fcv\models\cnn_context.pt

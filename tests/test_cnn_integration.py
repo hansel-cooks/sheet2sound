@@ -103,8 +103,9 @@ def _classifiers():
     out = []
     if classify.MODEL_PATH.exists():
         out.append("classical")
-    if classify.CNN_PATHS["cnn"].exists():
-        out.append("cnn")
+    for k in ("cnn", "cnn_context"):
+        if classify.CNN_PATHS[k].exists():
+            out.append(k)
     return out
 
 

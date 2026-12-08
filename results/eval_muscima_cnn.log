@@ -1,0 +1,42 @@
+CVC-MUSCIMA_W-12_N-04_D-ideal heads gt=147 tp=106 acc=189 t=10.1s
+CVC-MUSCIMA_W-12_N-11_D-ideal heads gt=213 tp=190 acc=229 t=7.1s
+CVC-MUSCIMA_W-12_N-19_D-ideal heads gt=134 tp=104 acc=145 t=6.1s
+CVC-MUSCIMA_W-13_N-02_D-ideal heads gt=133 tp=119 acc=198 t=9.5s
+CVC-MUSCIMA_W-13_N-03_D-ideal heads gt=154 tp=121 acc=193 t=8.8s
+CVC-MUSCIMA_W-13_N-16_D-ideal heads gt=168 tp=142 acc=248 t=6.7s
+CVC-MUSCIMA_W-15_N-10_D-ideal heads gt=235 tp=199 acc=253 t=5.5s
+CVC-MUSCIMA_W-15_N-14_D-ideal heads gt=132 tp=116 acc=174 t=2.6s
+CVC-MUSCIMA_W-15_N-15_D-ideal heads gt=134 tp=99 acc=126 t=4.0s
+CVC-MUSCIMA_W-28_N-05_D-ideal heads gt=152 tp=151 acc=287 t=8.1s
+CVC-MUSCIMA_W-28_N-08_D-ideal heads gt=171 tp=162 acc=286 t=6.5s
+CVC-MUSCIMA_W-28_N-09_D-ideal heads gt=134 tp=130 acc=204 t=5.6s
+CVC-MUSCIMA_W-30_N-06_D-ideal heads gt=107 tp=104 acc=213 t=15.5s
+CVC-MUSCIMA_W-30_N-13_D-ideal heads gt=117 tp=112 acc=211 t=9.6s
+CVC-MUSCIMA_W-30_N-17_D-ideal heads gt=190 tp=184 acc=273 t=13.5s
+CVC-MUSCIMA_W-31_N-01_D-ideal heads gt=157 tp=148 acc=256 t=9.9s
+CVC-MUSCIMA_W-31_N-07_D-ideal heads gt=157 tp=137 acc=197 t=16.6s
+CVC-MUSCIMA_W-31_N-18_D-ideal heads gt=188 tp=184 acc=303 t=18.9s
+CVC-MUSCIMA_W-39_N-12_D-ideal heads gt=188 tp=185 acc=236 t=8.9s
+CVC-MUSCIMA_W-39_N-20_D-ideal heads gt=276 tp=240 acc=328 t=15.5s
+test_pages                       20
+gt_noteheads                     3287
+candidate_recall                 0.9267
+candidates_per_gt_head           2.7137
+notehead_precision               0.6448
+notehead_recall                  0.8923
+notehead_f1                      0.7486
+duration_accuracy_matched        0.7527
+dot_accuracy_matched             0.9864
+dot_recall                       0.8599
+staff_assignment_accuracy        0.9887
+pitch_position_accuracy          0.9155
+pitch_position_within1           0.9786
+gt_tokens                        3165
+e2e_error_rate_full              0.5583
+e2e_error_rate_position          0.3889
+e2e_error_rate_duration          0.4265
+e2e_error_rate_pitchname         0.4578
+staff_count_exact_pages          1.0000
+mean_time_s                      9.4530
+mean_time_stage1_s               3.4584
+mean_time_stage2_s               5.8991

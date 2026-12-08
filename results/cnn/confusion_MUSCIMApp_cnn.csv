@@ -1,0 +1,14 @@
+,note_whole,note_half,note_quarter,note_eighth,note_sixteenth,rest_wholehalf,rest_quarter,rest_eighth,rest_sixteenth,clef_g,clef_f,clef_c,other
+note_whole,14,8,0,0,0,0,0,0,0,0,0,0,2
+note_half,12,188,1,1,0,0,0,0,0,0,0,0,16
+note_quarter,0,4,625,134,18,1,0,0,0,0,0,0,25
+note_eighth,0,1,265,1166,76,3,1,0,0,0,5,1,30
+note_sixteenth,0,0,53,204,276,0,0,0,0,0,0,0,7
+rest_wholehalf,0,0,0,0,0,54,0,0,0,0,0,0,0
+rest_quarter,0,1,0,1,1,0,88,1,0,0,0,2,23
+rest_eighth,0,0,0,0,0,0,3,141,0,0,0,0,12
+rest_sixteenth,0,0,0,0,0,0,0,8,44,0,0,0,12
+clef_g,0,0,0,0,0,0,0,0,0,58,0,0,0
+clef_f,0,0,0,0,0,0,0,0,0,0,38,0,1
+clef_c,0,0,0,0,0,0,0,0,0,0,0,25,2
+other,64,117,273,321,180,81,29,2,3,11,17,11,3205

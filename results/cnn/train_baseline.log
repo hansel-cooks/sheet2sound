@@ -1,0 +1,13 @@
+mode=baseline datasets=['MUSCIMA++', 'HOMUS'] train=50550 val=8086 device=cpu threads=14
+ep  1 train loss 1.128 acc 0.352 F1 0.347 | val loss 0.793 acc 0.421 F1 0.425 {np.str_('HOMUS'): 0.5556990417380043, np.str_('MUSCIMA++'): 0.3789324092021291} | 396s
+ep  2 train loss 0.626 acc 0.558 F1 0.535 | val loss 0.576 acc 0.584 F1 0.570 {np.str_('HOMUS'): 0.6863488947875325, np.str_('MUSCIMA++'): 0.51976193294019} | 395s
+ep  3 train loss 0.515 acc 0.624 F1 0.602 | val loss 0.661 acc 0.669 F1 0.632 {np.str_('HOMUS'): 0.7090085893567027, np.str_('MUSCIMA++'): 0.5858550170571847} | 332s
+ep  4 train loss 0.461 acc 0.659 F1 0.637 | val loss 0.472 acc 0.657 F1 0.637 {np.str_('HOMUS'): 0.7522385791347195, np.str_('MUSCIMA++'): 0.5871215999559394} | 296s
+ep  5 train loss 0.417 acc 0.686 F1 0.668 | val loss 0.469 acc 0.621 F1 0.611 {np.str_('HOMUS'): 0.7229702359620143, np.str_('MUSCIMA++'): 0.5681638893394939} | 141s
+ep  6 train loss 0.387 acc 0.702 F1 0.687 | val loss 0.508 acc 0.726 F1 0.747 {np.str_('HOMUS'): 0.8784762399379565, np.str_('MUSCIMA++'): 0.669417904491669} | 137s
+ep  7 train loss 0.363 acc 0.721 F1 0.710 | val loss 0.476 acc 0.687 F1 0.681 {np.str_('HOMUS'): 0.8075526493629782, np.str_('MUSCIMA++'): 0.6256664620944178} | 134s
+ep  8 train loss 0.343 acc 0.738 F1 0.726 | val loss 0.454 acc 0.665 F1 0.674 {np.str_('HOMUS'): 0.809920926694083, np.str_('MUSCIMA++'): 0.6042709923068424} | 133s
+ep  9 train loss 0.319 acc 0.752 F1 0.748 | val loss 0.414 acc 0.725 F1 0.729 {np.str_('HOMUS'): 0.855364557602615, np.str_('MUSCIMA++'): 0.6706276872025188} | 136s
+ep 10 train loss 0.299 acc 0.761 F1 0.766 | val loss 0.428 acc 0.722 F1 0.737 {np.str_('HOMUS'): 0.8616262450251378, np.str_('MUSCIMA++'): 0.6789280746404576} | 137s
+early stop: no val improvement for 4 epochs
+best val macro-F1 0.7467 at epoch 6; saved C:\coding\fcv\models\cnn_baseline.pt

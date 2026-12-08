@@ -14,7 +14,7 @@ import pandas as pd
 from sheet2sound import audio, config as C, pipeline as P
 from sheet2sound.classify import load_classifier
 
-CLASSIFIERS = {"Classical (HOG + SVM)": "classical", "Deep learning (CNN)": "cnn"}
+CLASSIFIERS = {"Classical (HOG + SVM)": "classical", "Deep learning (CNN)": "cnn_context"}
 _LOADED = {}
 CLEFS = {"Auto-detect": None, "Treble (G clef)": "clef_g", "Bass (F clef)": "clef_f",
          "Alto (C clef, middle line)": "clef_c"}

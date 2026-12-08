@@ -16,6 +16,16 @@ Open http://127.0.0.1:7860, upload a photo or scan (or pick an example), press
 audio and offers the MIDI file. Audio uses FluidSynth + GeneralUser GS when present in
 `tools/`, otherwise a pure-Python synthesizer.
 
+## Deep-learning classifier (optional)
+
+A compact PyTorch CNN can replace the HOG + SVM symbol classifier: choose **Deep learning (CNN)**
+under *Symbol classifier* in the app. It uses a fixed-scale "context" crop that keeps whole beams
+visible. On the held-out MUSCIMA++ test pages it lowers the end-to-end note-sequence error rate
+from 0.546 to 0.397 and raises duration accuracy of detected heads from 0.70 to 0.90, at slightly
+lower notehead precision. Details, training commands and all numbers: [docs/CNN.md](docs/CNN.md),
+[docs/CNN_RESULTS.md](docs/CNN_RESULTS.md). Needs `torch` (CPU build is enough); without a CNN
+checkpoint the app falls back to HOG + SVM.
+
 ## Reproduce the experiments
 
 ```bash
