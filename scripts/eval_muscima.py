@@ -10,6 +10,7 @@
     vs predicted clefs (pipeline side);
   * processing time per page.
 """
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -19,7 +20,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from sheet2sound import config as C, datasets as D, pipeline as P  # noqa: E402
-from sheet2sound.classify import SymbolClassifier  # noqa: E402
+from sheet2sound.classify import load_classifier  # noqa: E402
 from sheet2sound.sequence import build_sequence, edit_distance, token_strings  # noqa: E402
 
 
@@ -55,7 +56,14 @@ def gt_sequences(nodes, staves):
 
 
 def main():
-    clf = SymbolClassifier()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--classifier", default="classical", choices=["classical", "cnn", "cnn_context"])
+    ap.add_argument("--out", default=None, help="results subfolder (default: muscima for classical, "
+                                                "muscima_<classifier> otherwise)")
+    a = ap.parse_args()
+    clf, note = load_classifier(a.classifier)
+    if note:
+        raise SystemExit(note)  # never report a fallback run under the CNN's name
     _, test_pages = D.muscima_split()
     page_rows, head_rows, seq_rows = [], [], []
     for page in test_pages:
@@ -120,7 +128,7 @@ def main():
         print(page, f"heads gt={len(gnotes)} tp={tp} acc={len(accepted)} t={res.timings['total']:.1f}s")
 
     pages, heads, seqs = pd.DataFrame(page_rows), pd.DataFrame(head_rows), pd.DataFrame(seq_rows)
-    out = C.RESULTS / "muscima"
+    out = C.RESULTS / (a.out or ("muscima" if a.classifier == "classical" else f"muscima_{a.classifier}"))
     out.mkdir(parents=True, exist_ok=True)
     pages.to_csv(out / "pages.csv", index=False)
     heads.to_csv(out / "heads.csv", index=False)

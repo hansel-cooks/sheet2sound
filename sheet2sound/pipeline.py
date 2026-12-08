@@ -6,7 +6,6 @@ import cv2
 import numpy as np
 
 from . import config as C
-from .features import component_crop, hog_features, note_crop
 from .noteheads import component_candidates, find_dot, notehead_candidates
 from .preprocess import preprocess
 from .sequence import build_sequence
@@ -50,7 +49,8 @@ def run(img, clf, clef_override=None):
     sym, staves, d = s1["symbols"], s1["staves"], s1["staff_space"]
     heads, comps, lab = candidates(s1)
 
-    yh = clf.predict([hog_features(note_crop(sym, h["bbox"], d)) for h in heads])
+    # Each classifier builds the crops it was trained on (HOG: baseline crops; CNN: its own mode).
+    yh = clf.predict_candidates(sym, d, [{"kind": "note", "bbox": h["bbox"]} for h in heads])
     for h, y in zip(heads, yh):
         h["pred"] = str(y)
     note_heads = [h for h in heads if h["pred"] in C.NOTE_CLASSES]
@@ -58,7 +58,8 @@ def run(img, clf, clef_override=None):
     # Components that carry an accepted notehead are notes, not rests/clefs.
     note_labels = {int(lab[int(h["center"][1]), int(h["center"][0])]) for h in note_heads}
     comps = [c for c in comps if c["label_id"] not in note_labels]
-    yc = clf.predict([hog_features(component_crop(None, c["bbox"], lab, c["label_id"])) for c in comps])
+    yc = clf.predict_candidates(sym, d, [{"kind": "comp", "bbox": c["bbox"], "label_id": c["label_id"]}
+                                         for c in comps], lab)
     for c, y in zip(comps, yc):
         c["pred"] = str(y)
     t2 = time.perf_counter()
