@@ -55,6 +55,7 @@ def main():
     ap.add_argument("--batch", type=int, default=256)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--wd", type=float, default=1e-4)
+    ap.add_argument("--thick-p", type=float, default=0.2, help="stroke dilate/erode probability each (0 = off)")
     ap.add_argument("--seed", type=int, default=C.SEED)
     ap.add_argument("--threads", type=int, default=0)
     ap.add_argument("--max-train", type=int, default=0, help="subsample training set (smoke tests)")
@@ -67,7 +68,7 @@ def main():
         torch.set_num_threads(a.threads)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     datasets = a.datasets.split(",") if a.datasets else (["MUSCIMA++", "HOMUS"] if a.mode == "baseline" else ["MUSCIMA++"])
-    out = Path(a.out) if a.out else C.MODELS / f"cnn_{a.mode}.pt"
+    out = (Path(a.out) if a.out else C.MODELS / f"cnn_{a.mode}.pt").resolve()
 
     z = np.load(CROPS)
     Xtr, ytr, _ = load_split(z, a.mode, "train", datasets)
@@ -99,7 +100,7 @@ def main():
         all_pred, all_true = [], []
         for i in range(0, len(perm), a.batch):
             idx = perm[i:i + a.batch]
-            xb = augment(Xtr_t[idx], gen).to(device)
+            xb = augment(Xtr_t[idx], gen, a.thick_p).to(device)
             yb = ytr_t[idx].to(device)
             logits = model(xb)
             loss = F.cross_entropy(logits, yb, weight=weights.to(device))
@@ -130,7 +131,7 @@ def main():
             save_checkpoint(out, model.cpu(), a.mode, {
                 "epoch": ep, "val_macro_f1": va_f1, "datasets": datasets, "n_train": int(len(ytr)),
                 "n_val": int(len(yva)), "params": n_params, "seed": a.seed, "lr": a.lr, "wd": a.wd,
-                "batch": a.batch, "class_weights": w.tolist()})
+                "batch": a.batch, "thick_p": a.thick_p, "class_weights": w.tolist()})
             model.to(device)
         else:
             bad += 1
@@ -140,7 +141,7 @@ def main():
 
     res = C.RESULTS / "cnn"
     res.mkdir(parents=True, exist_ok=True)
-    (res / f"train_{a.mode}.json").write_text(json.dumps({
+    (res / f"train_{out.stem.replace('cnn_', '')}.json").write_text(json.dumps({
         "mode": a.mode, "datasets": datasets, "best_epoch": best_epoch, "best_val_macro_f1": best,
         "params": n_params, "checkpoint": str(out.relative_to(C.ROOT)), "args": vars(a),
         "class_counts_train": dict(zip(C.CLASSES, counts.astype(int).tolist())), "epochs": log}, indent=1))

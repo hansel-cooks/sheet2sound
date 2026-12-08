@@ -54,3 +54,17 @@ was looked at on. Test writers = MUSCIMA++ v2 `testset-independent.txt` writers
   binary): display image shows dark ink on white for binary scans; adaptive-threshold window for
   photographs set to ~4 staff spaces from an Otsu pre-pass (a 15-px window hollowed filled heads
   in the synthetic photo example, turning quarters into halves).
+
+## 2026-12-08 — CNN classifier upgrade (branch cnn-classifier)
+- Crop dataset rebuilt (scripts/build_crop_dataset.py) with deterministic negative sampling
+  (zlib.crc32 seed; the SVM builder used Python's per-process-randomized hash()). Test-set size
+  and class counts match the published SVM test set exactly (MUSCIMA++ 7,966; HOMUS 2,560).
+- Validation writers (fixed seed): MUSCIMA++ W-01, 04, 06, 14, 19, 29; HOMUS 10 writers
+  (results/cnn/splits.json). The SVM was trained on these writers too; the CNN is not.
+- CNN run 1 (baseline crops, stroke dilate/erode augmentation p=0.2 each): validation
+  macro-F1 peaked at 0.634 (epoch 3) and plateaued; train accuracy only 0.68 at epoch 7.
+  Validation diagnosis: half-note recall 0.17 (MUSCIMA++) / 0.21 (HOMUS) - a 3x3 dilation fills
+  the few-pixel hollow head at 32x64, turning half notes into quarters (meaning-changing
+  augmentation). Run stopped; checkpoint kept as models/cnn_baseline_run1_thick02.pt, log in
+  results/cnn/run1_thick02/. Next runs: thickness augmentation off (thick_p=0), 12 epochs,
+  patience 4. Decision based on validation data only; test set not loaded.

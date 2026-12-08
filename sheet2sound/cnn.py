@@ -46,9 +46,10 @@ def to_tensor(imgs):
     return torch.from_numpy(a).unsqueeze(1)
 
 
-def augment(x, gen=None):
+def augment(x, gen=None, thick_p=0.2):
     """Training-only augmentation that keeps a symbol's meaning: small rotation (+-4 deg), scale
-    (0.92-1.08) and shift (+-5 %), and occasional 1-px stroke thickening or thinning. No flips:
+    (0.92-1.08) and shift (+-5 %), and with probability thick_p each a 1-px stroke thickening or
+    thinning (thick_p=0 disables it). No flips:
     the canonical crop puts the head at the bottom and flag direction must not change."""
     b = x.shape[0]
     dev = x.device
@@ -63,7 +64,7 @@ def augment(x, gen=None):
     r = torch.rand(b, 1, 1, 1, generator=gen, device=dev)
     dil = F.max_pool2d(x, 3, 1, 1)
     ero = -F.max_pool2d(-x, 3, 1, 1)
-    return torch.where(r < 0.2, dil, torch.where(r < 0.4, ero, x))
+    return torch.where(r < thick_p, dil, torch.where(r < 2 * thick_p, ero, x))
 
 
 def save_checkpoint(path, model, mode, meta):

@@ -1,0 +1,8 @@
+mode=baseline datasets=['MUSCIMA++', 'HOMUS'] train=50550 val=8086 device=cpu threads=14
+ep  1 train loss 1.253 acc 0.312 F1 0.308 | val loss 0.860 acc 0.398 F1 0.427 {np.str_('HOMUS'): 0.5409825309691417, np.str_('MUSCIMA++'): 0.39852585122978995} | 220s
+ep  2 train loss 0.699 acc 0.516 F1 0.495 | val loss 0.736 acc 0.498 F1 0.491 {np.str_('HOMUS'): 0.6091905225162986, np.str_('MUSCIMA++'): 0.44188905137094214} | 209s
+ep  3 train loss 0.579 acc 0.585 F1 0.559 | val loss 0.763 acc 0.670 F1 0.634 {np.str_('HOMUS'): 0.7473045954198029, np.str_('MUSCIMA++'): 0.5853535476031211} | 209s
+ep  4 train loss 0.524 acc 0.621 F1 0.591 | val loss 0.536 acc 0.602 F1 0.574 {np.str_('HOMUS'): 0.7025631109729681, np.str_('MUSCIMA++'): 0.5165854212469732} | 384s
+ep  5 train loss 0.477 acc 0.649 F1 0.619 | val loss 0.554 acc 0.594 F1 0.557 {np.str_('HOMUS'): 0.7080034768492823, np.str_('MUSCIMA++'): 0.4929424716136334} | 406s
+ep  6 train loss 0.446 acc 0.668 F1 0.641 | val loss 0.534 acc 0.607 F1 0.631 {np.str_('HOMUS'): 0.754942648746317, np.str_('MUSCIMA++'): 0.5716028390874779} | 411s
+ep  7 train loss 0.428 acc 0.681 F1 0.661 | val loss 0.568 acc 0.611 F1 0.598 {np.str_('HOMUS'): 0.7370750984841674, np.str_('MUSCIMA++'): 0.5441057171824268} | 415s

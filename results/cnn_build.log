@@ -1,3 +1,9 @@
 [Parallel(n_jobs=8)]: Using backend LokyBackend with 8 concurrent workers.
 [Parallel(n_jobs=8)]: Done  25 tasks      | elapsed:  1.2min
 [Parallel(n_jobs=8)]: Done 140 out of 140 | elapsed:  3.8min finished
+MUSCIMA++ train 41590 {'clef_c': 154, 'clef_f': 211, 'clef_g': 290, 'note_eighth': 7873, 'note_half': 1102, 'note_quarter': 4235, 'note_sixteenth': 2943, 'note_whole': 122, 'other': 22555, 'rest_eighth': 909, 'rest_quarter': 579, 'rest_sixteenth': 337, 'rest_wholehalf': 280}
+MUSCIMA++ val 6806 {'clef_c': 14, 'clef_f': 34, 'clef_g': 54, 'note_eighth': 1266, 'note_half': 177, 'note_quarter': 796, 'note_sixteenth': 460, 'note_whole': 25, 'other': 3734, 'rest_eighth': 69, 'rest_quarter': 107, 'rest_sixteenth': 35, 'rest_wholehalf': 35}
+MUSCIMA++ test 7966 {'clef_c': 27, 'clef_f': 39, 'clef_g': 58, 'note_eighth': 1548, 'note_half': 218, 'note_quarter': 807, 'note_sixteenth': 540, 'note_whole': 24, 'other': 4314, 'rest_eighth': 156, 'rest_quarter': 117, 'rest_sixteenth': 64, 'rest_wholehalf': 54}
+HOMUS train 8960 {'clef_c': 280, 'clef_f': 280, 'clef_g': 280, 'note_eighth': 560, 'note_half': 560, 'note_quarter': 560, 'note_sixteenth': 560, 'note_whole': 280, 'other': 4480, 'rest_eighth': 280, 'rest_quarter': 280, 'rest_sixteenth': 280, 'rest_wholehalf': 280}
+HOMUS val 1280 {'clef_c': 40, 'clef_f': 40, 'clef_g': 40, 'note_eighth': 80, 'note_half': 80, 'note_quarter': 80, 'note_sixteenth': 80, 'note_whole': 40, 'other': 640, 'rest_eighth': 40, 'rest_quarter': 40, 'rest_sixteenth': 40, 'rest_wholehalf': 40}
+HOMUS test 2560 {'clef_c': 80, 'clef_f': 80, 'clef_g': 80, 'note_eighth': 160, 'note_half': 160, 'note_quarter': 160, 'note_sixteenth': 160, 'note_whole': 80, 'other': 1280, 'rest_eighth': 80, 'rest_quarter': 80, 'rest_sixteenth': 80, 'rest_wholehalf': 80}
