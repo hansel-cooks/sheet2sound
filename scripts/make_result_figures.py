@@ -3,6 +3,7 @@
 Fig. 2: pipeline stages on a crop of a MUSCIMA++ *test* page (shown only, never tuned on).
 Fig. 3: staff detection on CVC-MUSCIMA test writers per distortion (two small multiples).
 Fig. 4: row-normalized confusion matrix, MUSCIMA++ test symbols.
+Fig. 5: quarter/eighth/sixteenth confusion, HOG+SVM vs the two CNNs, on identical MUSCIMA++ test crops.
 """
 import json
 import sys
@@ -96,13 +97,40 @@ def fig4_confusion():
     plt.close(fig)
 
 
+def fig5_qes_cnn():
+    crops = json.loads((C.RESULTS / "cnn" / "compare_crops.json").read_text())["datasets"]["MUSCIMA++"]
+    names = [("svm", "HOG + SVM"), ("cnn", "CNN, baseline crop"), ("cnn_context", "CNN, context crop")]
+    labels = ["quarter", "eighth", "16th"]
+    fig, axes = plt.subplots(1, 3, figsize=(3.5, 1.45))
+    for ax, (k, title) in zip(axes, names):
+        cm = np.array(crops[k]["all_test_writers"]["qes_confusion"], float)
+        norm = cm / np.maximum(cm.sum(1, keepdims=True), 1)
+        ax.imshow(norm, cmap="Blues", vmin=0, vmax=1)
+        for i in range(3):
+            for j in range(3):
+                ax.text(j, i, f"{100 * norm[i, j]:.0f}", ha="center", va="center", fontsize=6,
+                        color="white" if norm[i, j] > 0.55 else INK)
+        ax.set_title(title, fontsize=6.5)
+        ax.set_xticks(range(3))
+        ax.set_xticklabels(labels, fontsize=5.5)
+        ax.set_yticks(range(3))
+        ax.set_yticklabels(labels if k == "svm" else [], fontsize=5.5)
+    axes[0].set_ylabel("ground truth", fontsize=6)
+    axes[1].set_xlabel("predicted", fontsize=6)
+    fig.tight_layout(pad=0.3, w_pad=0.4)
+    fig.savefig(OUT / "fig5_qes_cnn.png", dpi=220, bbox_inches="tight")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    which = sys.argv[1:] or ["2", "3", "4"]
+    which = sys.argv[1:] or ["2", "3", "4", "5"]
     if "3" in which:
         fig3_staff()
     if "4" in which:
         fig4_confusion()
+    if "5" in which:
+        fig5_qes_cnn()
     if "2" in which:
         fig2_stages()
     print(sorted(p.name for p in OUT.iterdir()))

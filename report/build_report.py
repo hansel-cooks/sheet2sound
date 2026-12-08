@@ -21,10 +21,27 @@ staff_img = pd.read_csv(R / "staff_cvc" / "per_image_test.csv")
 sym = json.loads((R / "classifier" / "test_metrics.json").read_text())
 train = json.loads((R / "classifier" / "training.json").read_text())
 mus = json.loads((R / "muscima" / "summary.json").read_text())
+crops = json.loads((R / "cnn" / "compare_crops.json").read_text())
+CM, CH = crops["datasets"]["MUSCIMA++"], crops["datasets"]["HOMUS"]
+tr_b = json.loads((R / "cnn" / "train_baseline.json").read_text())
+tr_c = json.loads((R / "cnn" / "train_context.json").read_text())
+splits = json.loads((R / "cnn" / "splits.json").read_text())
+pg = {k: json.loads((R / d / "summary.json").read_text()) for k, d in
+      [("svm", "muscima_svm_rerun"), ("cnn", "muscima_cnn"), ("ctx", "muscima_cnn_context")]}
+ctx = pg["ctx"]
 A = staff.loc["ALL"]
 M, H = sym["MUSCIMA++"], sym["HOMUS"]
 ok11 = staff.drop(index=["ALL", "curvature"])
 RC = ["rest_wholehalf", "rest_quarter", "rest_eighth", "rest_sixteenth", "clef_g", "clef_f", "clef_c"]
+
+
+def no_w12(folder):
+    """End-to-end error and notehead P/R on the 17 test pages without writer 12."""
+    sq = pd.read_csv(R / folder / "sequences.csv")
+    pp = pd.read_csv(R / folder / "pages.csv")
+    sq, pp = sq[~sq.page.str.contains("W-12")], pp[~pp.page.str.contains("W-12")]
+    return {"e2e": sq.ed_full.sum() / sq.gt_len.sum(), "pages": pp.page.nunique(),
+            "P": pp.tp.sum() / pp.accepted.sum(), "R": pp.tp.sum() / pp.gt_heads.sum()}
 
 
 def f3(x):
@@ -52,8 +69,13 @@ ABSTRACT = (
     f"at precision {f3(mus['notehead_precision'])}, staff-position (pitch) accuracy of detected heads is "
     f"{pct(mus['pitch_position_accuracy'])}, and annotated-symbol accuracy is {pct(M['accuracy_annotated_symbols'])}; "
     f"isolated HOMUS symbols are classified with {pct(H['accuracy_annotated_symbols'])} accuracy. Duration "
-    "classification of beamed notes is the main remaining weakness, and the end-to-end note-sequence error rate "
-    f"on handwritten piano and ensemble pages is {pct(mus['e2e_error_rate_full'])}.")
+    "classification of beamed notes is the main weakness of the HOG classifier, and the end-to-end note-sequence "
+    f"error rate on handwritten piano and ensemble pages is {pct(mus['e2e_error_rate_full'])}. A compact convolutional "
+    "network that sees a fixed-scale window around each head can replace the SVM: on the same MUSCIMA++ test "
+    f"crops it raises annotated-symbol accuracy to {pct(CM['cnn_context']['all_test_writers']['accuracy_annotated'])} "
+    f"and lowers the end-to-end error rate to {pct(ctx['e2e_error_rate_full'])}, at slightly lower notehead precision "
+    f"({f3(ctx['notehead_precision'])}) and about {crops['timing']['results']['cnn_context']['ms_per_crop']:.0f} ms per "
+    "crop on a CPU.")
 
 
 def results_section(doc):
@@ -151,8 +173,74 @@ def results_section(doc):
              f"{pct(mus['e2e_error_rate_duration'])}, and pitch names with the detected clefs "
              f"{pct(mus['e2e_error_rate_pitchname'])}. A page takes {mus['mean_time_s']:.1f} s on a CPU: "
              f"{mus['mean_time_stage1_s']:.1f} s for Stage 1 and {mus['mean_time_stage2_s']:.1f} s for Stage 2, "
-             "almost all of it RBF-SVM prediction (the model keeps 29,587 support vectors, about 20 ms per crop "
-             "and several hundred crops per page).")
+             "almost all of it RBF-SVM prediction (the model keeps 29,587 support vectors and a page has several "
+             "hundred candidates; a controlled per-crop measurement is given in Section VII-E).")
+
+    doc.subheading("E. CNN Classifier")
+    mods = [("svm", "HOG+SVM"), ("cnn", "CNN, baseline crop"), ("cnn_context", "CNN, context crop")]
+    rows = []
+    for ds, D in (("MUSCIMA++", CM), ("HOMUS", CH)):
+        for k, name in mods:
+            if k not in D:
+                continue
+            a = D[k]["all_test_writers"]
+            rows.append([ds, name, f3(a["accuracy_annotated"]), f3(a["macro_f1"]),
+                         f3(a["note_duration_accuracy"]), f3(a["quarter_eighth_sixteenth_accuracy"])])
+    rep_ = CM["svm_reproduction"]
+    mc = CM["cnn_context"]["mcnemar_vs_svm_annotated"]
+    mcb = CM["cnn"]["mcnemar_vs_svm_annotated"]
+    ac = CM["cnn_context"]["all_test_writers"]
+    doc.para("Both CNNs and the SVM were evaluated on identical held-out crops: the crop dataset was rebuilt with "
+             "the HOG features of the same crops, and the SVM reproduces its published annotated accuracy exactly "
+             f"({f3(rep_['rebuilt_accuracy_annotated'])} on {rep_['rebuilt_n_annotated']} MUSCIMA++ symbols). The "
+             "CNNs were selected on validation writers only "
+             f"(MUSCIMA++ {', '.join(map(str, splits['writers']['muscima']['val']))}; ten HOMUS writers) and "
+             "never saw the test writers. Table IV gives the crop-level results. The baseline crop gives a "
+             f"modest gain in note durations ({f3(CM['svm']['all_test_writers']['note_duration_accuracy'])} to "
+             f"{f3(CM['cnn']['all_test_writers']['note_duration_accuracy'])}) but a lower macro-F1, so a CNN alone "
+             "does not help much. The context crop raises annotated accuracy on MUSCIMA++ to "
+             f"{f3(ac['accuracy_annotated'])} and quarter/eighth/sixteenth accuracy from "
+             f"{f3(CM['svm']['all_test_writers']['quarter_eighth_sixteenth_accuracy'])} to "
+             f"{f3(ac['quarter_eighth_sixteenth_accuracy'])} (Fig. 5). On the annotated MUSCIMA++ crops the context "
+             f"CNN is right where the SVM is wrong {mc['svm_wrong_cnn_right']} times and the reverse holds "
+             f"{mc['svm_right_cnn_wrong']} times (exact McNemar p < 10\u207b\u2078\u2070); for the baseline crop the "
+             f"counts are {mcb['svm_wrong_cnn_right']} and {mcb['svm_right_cnn_wrong']}.")
+    doc.table("IV", "Symbol classification on identical held-out crops",
+              ["Dataset", "Classifier", "Annot. acc.", "Macro-F1", "Dur. acc.", "Q/E/S acc."], rows,
+              col_widths=[0.6, 0.95, 0.5, 0.5, 0.45, 0.45], size=6.5)
+    doc.para("Dur. acc. = duration accuracy over annotated notes; Q/E/S = quarter, eighth and sixteenth notes. "
+             "The context crop is not defined for HOMUS (no staff).", indent=0)
+    doc.figure(FIG / "fig5_qes_cnn.png", "Fig. 5. Quarter/eighth/sixteenth confusion (%) on MUSCIMA++ test crops, "
+               "normalized over these three classes.", width=3.4)
+
+    metrics = [("Notehead precision", "notehead_precision"), ("Notehead recall", "notehead_recall"),
+               ("Notehead F1", "notehead_f1"), ("Duration acc. (detected heads)", "duration_accuracy_matched"),
+               ("Staff-position (pitch) acc.", "pitch_position_accuracy"),
+               ("End-to-end error rate", "e2e_error_rate_full"), ("\u2003position only", "e2e_error_rate_position"),
+               ("\u2003duration only", "e2e_error_rate_duration"), ("\u2003pitch names", "e2e_error_rate_pitchname")]
+    rows = [[n] + [f3(pg[k][key]) for k in ("svm", "cnn", "ctx")] for n, key in metrics]
+    doc.para("Table V runs the whole pipeline on the 20 MUSCIMA++ test pages with each classifier; staff "
+             "detection, candidates and pitch code are the same. The SVM run reproduces the published figures "
+             f"of Sections VII-B to VII-D. With the context CNN the end-to-end error rate falls from "
+             f"{pct(pg['svm']['e2e_error_rate_full'])} to {pct(ctx['e2e_error_rate_full'])}, mostly through durations "
+             f"(duration-only error {pct(pg['svm']['e2e_error_rate_duration'])} to {pct(ctx['e2e_error_rate_duration'])}). "
+             f"Notehead precision drops from {f3(pg['svm']['notehead_precision'])} to {f3(ctx['notehead_precision'])}, "
+             "because the CNNs reject the *other* class less often (recall of *other* on MUSCIMA++ crops "
+             f"{CM['svm']['all_test_writers']['per_class']['other']['recall']:.2f} for the SVM, "
+             f"{CM['cnn']['all_test_writers']['per_class']['other']['recall']:.2f} and "
+             f"{ac['per_class']['other']['recall']:.2f} for the CNNs). Pitch accuracy is unchanged, as expected.")
+    doc.table("V", "Full pipeline on the 20 MUSCIMA++ test pages by classifier",
+              ["Metric", "HOG+SVM", "CNN baseline", "CNN context"], rows,
+              col_widths=[1.4, 0.65, 0.7, 0.7], size=6.5)
+    t = crops["timing"]["results"]
+    w = {k: no_w12(d) for k, d in (("svm", "muscima_svm_rerun"), ("ctx", "muscima_cnn_context"))}
+    doc.para(f"Classification time was measured in one process on three pages ({t['svm']['crops']} candidates), "
+             f"including crop building: {t['svm']['ms_per_crop']:.1f} ms per crop for the SVM, "
+             f"{t['cnn_context']['ms_per_crop']:.1f} ms for the context CNN with "
+             f"{t['cnn_context']['torch_threads']} threads and {t['cnn_context_1thread']['ms_per_crop']:.1f} ms with "
+             f"one thread. Because one test page of writer 12 was viewed during development (Section VIII), the "
+             f"page-level comparison was repeated without writer 12 ({w['svm']['pages']} pages): end-to-end error "
+             f"{f3(w['svm']['e2e'])} for the SVM and {f3(w['ctx']['e2e'])} for the context CNN, the same ordering.")
 
 
 def discussion(doc):
@@ -182,6 +270,14 @@ def discussion(doc):
         "test whole notes are predicted as half notes (Fig. 4). HOMUS accuracy is higher than MUSCIMA++ accuracy because its symbols are isolated, "
         "unbeamed and drawn without staff lines; the two numbers measure different tasks and should not be "
         "compared as better or worse performance.",
+        "**The CNN gain comes from the crop.** A CNN given the same tight crop as HOG improves durations only "
+        "slightly and loses on macro-F1 and end-to-end error; the large gain appears only with the fixed-scale "
+        "context window, which keeps the whole beam and the neighbouring stems visible. This supports the "
+        "diagnosis above that the duration errors are caused by what the crop shows rather than by the HOG "
+        "descriptor. The CNN's weaker rejection of non-symbols lowers notehead precision and gives low precision "
+        f"for rare classes (C clef {CM['cnn_context']['all_test_writers']['per_class']['clef_c']['precision']:.2f}). "
+        "The context CNN is trained on MUSCIMA++ handwriting only; it read the printed and simulated-photo demo "
+        "melodies correctly, but printed music and photographs were not evaluated quantitatively.",
         "**End-to-end errors compound.** The sequence error rate combines missed and spurious heads, duration "
         "errors and the monophonic reading rule. MUSCIMA++ pages are largely piano and ensemble music with chords "
         "and several voices per staff, which a monophonic reader reduces to one line by design; the measured rate "
@@ -193,7 +289,11 @@ def discussion(doc):
         "During debugging of the staff grouping one test-writer page (W-12, N-04) was viewed and a staff-count "
         "check touched test pages; no parameter was set from a test number. The CVC-MUSCIMA evaluation uses a "
         "fixed subset (420 of 12,000 images) chosen by rule before testing. The staff metrics were defined before "
-        "the test run. Processing times on CVC-MUSCIMA were measured under concurrent load.",
+        "the test run. Processing times on CVC-MUSCIMA were measured under concurrent load. Each CNN was trained "
+        "once with one seed, so variance across runs is unknown. A first baseline-CNN run with stroke "
+        "dilation/erosion augmentation was stopped on its validation score and that augmentation removed; no "
+        "CNN setting was chosen from a test number. The SVM was trained on the CNN validation writers too, which "
+        "slightly favours the SVM in the comparison.",
     ]
     for p in paras:
         doc.para(p)
@@ -241,7 +341,9 @@ def build():
                "candidates, (e) recognized pitches (colour = duration class; F clef detected).", width=3.4)
     doc.subheading("D. Stage 3: MIDI Compilation and Audio Rendering")
     doc.para(S.STAGE3)
-    doc.subheading("E. Design Rationale")
+    doc.subheading("E. Optional CNN Classifier")
+    doc.para(S.CNN_METHOD)
+    doc.subheading("F. Design Rationale")
     doc.para(S.RATIONALE)
 
     doc.heading("V. DATASET SOURCES")
@@ -268,6 +370,17 @@ def build():
              f"(class *other* capped at {train['other_cap']:,}). Training crops are produced by the same Stage-1/2 code "
              "used at inference, labelled by matching to the MUSCIMA++ graph; unmatched candidates provide "
              "hard negatives for *other*.")
+    doc.para("The CNNs use PyTorch 2.14 (CPU build). Their data are the same writer-disjoint splits, with "
+             f"{len(splits['writers']['muscima']['val'])} MUSCIMA++ and {len(splits['writers']['homus']['val'])} HOMUS "
+             "training writers held out for validation. Training uses AdamW (learning rate 10\u207b\u00b3, weight "
+             "decay 10\u207b\u2074), a cosine schedule, batch size 256, class-weighted cross-entropy with the SVM's "
+             "balanced weights, and augmentation of training crops only (rotation \u00b14\u00b0, scale 0.92\u20131.08, "
+             "shift \u00b15%; no flips, which would change flag direction). Training stopped early on validation "
+             f"macro-F1: the baseline CNN ({sum(tr_b['class_counts_train'].values()):,} MUSCIMA++ and HOMUS crops) "
+             f"at epoch {tr_b['best_epoch']} and the context CNN ({sum(tr_c['class_counts_train'].values()):,} "
+             f"MUSCIMA++ crops) at epoch {tr_c['best_epoch']}, with validation macro-F1 {tr_b['best_val_macro_f1']:.3f} "
+             f"and {tr_c['best_val_macro_f1']:.3f}. The context CNN, chosen on validation data, is the one offered "
+             "in the interface.")
     doc.para("Metrics: staff-line pixel precision/recall/F1 against the CVC-MUSCIMA ground truth; line and staff "
              "detection as defined in Section VII-A; notehead precision/recall with one-to-one matching (a predicted "
              "centre inside an annotated notehead box); classification accuracy and macro-F1; staff-position "
@@ -281,13 +394,12 @@ def build():
     for b in [
         "Curved-staff modelling (e.g. spline or graph-based line tracking seeded by the Hough segments), which is "
         "the main failure of the current staff stage.",
-        "Explicit beam and flag counting along each stem instead of a fixed HOG window, the main source of "
-        "duration errors.",
+        "A rejection threshold or class weights tuned on validation writers to restore the notehead precision of "
+        "the SVM with the CNN classifier, and several training seeds to measure its variance.",
         "Key signatures, accidentals, time signatures, ties, slurs and dynamics.",
         "Polyphonic and multi-staff playback (chords, simultaneous voices, grand staff).",
-        "A faster classifier (linear SVM on an explicit kernel map, or fewer support vectors) to bring a page "
-        "below one second on a CPU, and a mobile capture front end.",
-        "A deep-learning upgrade path (e.g. CRNN/Transformer) compared against this classical baseline.",
+        "Quantitative evaluation on printed scores and phone photographs, and a mobile capture front end.",
+        "End-to-end sequence models (e.g. CRNN/Transformer) compared against this pipeline on the same pages.",
     ]:
         doc.bullet(b)
 
@@ -298,12 +410,14 @@ def build():
              f"across 11 of 12 CVC-MUSCIMA distortions (overall staff recall {f3(A.staff_recall)}); notehead "
              f"localization reaches recall {f3(mus['notehead_recall'])} and pitch from staff position "
              f"{pct(mus['pitch_position_accuracy'])} on MUSCIMA++; HOG+SVM classification recognizes rests and "
-             f"clefs reliably but leaves duration of beamed notes as the main weakness. The system runs on a CPU and "
-             "is delivered through an upload-and-play interface; curved staves, beam counting and polyphony are "
-             "the clearest next steps.")
+             f"clefs reliably but leaves duration of beamed notes as the main weakness. Replacing it with a compact "
+             f"CNN on a fixed-scale context crop lowers the end-to-end error rate from {pct(pg['svm']['e2e_error_rate_full'])} "
+             f"to {pct(ctx['e2e_error_rate_full'])} at slightly lower notehead precision. The system runs on a CPU and "
+             "is delivered through an upload-and-play interface; curved staves, rejection of non-symbols and "
+             "polyphony are the clearest next steps.")
 
     doc.heading("DATA AND CODE AVAILABILITY")
-    doc.para("All datasets are public (Section V). The code, trained model, per-image and per-page result files, "
+    doc.para("All datasets are public (Section V). The code, trained models (HOG+SVM and both CNNs), per-image and per-page result files, "
              "and the development log recording every data-informed design decision accompany this report.", indent=0)
     doc.heading("AI ASSISTANCE DISCLOSURE")
     doc.para("The implementation, experiments and the revision of this report were carried out with the assistance "

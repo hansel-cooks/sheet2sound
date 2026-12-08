@@ -7,7 +7,7 @@ AFFIL = "Department of Artificial Intelligence and Machine Learning Engineering,
 REGNO = "Reg. No. 240962052, 240962300, 240962368"
 
 KEYWORDS = ("Optical Music Recognition, Computer Vision, Hough Transform, Histogram of Oriented Gradients, "
-            "Staff Line Detection, MIDI Synthesis, Handwritten Notation, Audio Rendering.")
+            "Staff Line Detection, Convolutional Neural Network, MIDI Synthesis, Handwritten Notation, Audio Rendering.")
 
 INTRO = [
     "Music notation is still, for most learners and casual composers, first produced by hand: on manuscript "
@@ -26,8 +26,9 @@ INTRO = [
     "strip-wise grouping and line tracking so that skewed, broken and wavy staves are followed; (ii) a HOG-based "
     "classifier for note duration (whole to sixteenth, including beamed notes), rests and clefs, with automatic "
     "clef detection used for pitch mapping; (iii) integration of recognition with MIDI generation and audio "
-    "playback through an upload-and-play web interface; and (iv) a dataset-specific evaluation on three public "
-    "datasets, CVC-MUSCIMA, MUSCIMA++ and HOMUS, using writer-independent test splits.",
+    "playback through an upload-and-play web interface; (iv) a dataset-specific evaluation on three public "
+    "datasets, CVC-MUSCIMA, MUSCIMA++ and HOMUS, using writer-independent test splits; and (v) a compact convolutional neural network (CNN) that can "
+    "replace the HOG+SVM classifier, compared with it on identical held-out crops and pages.",
 ]
 
 LIT = [
@@ -162,8 +163,22 @@ STAGE3 = ("Staves are read top to bottom and each staff left to right as one mon
           "built with Gradio: the user uploads a photograph (or uses a webcam), sees every intermediate stage, "
           "presses play to hear the result, and can download the MIDI file.")
 
+CNN_METHOD = (
+    "As an optional alternative to HOG+SVM, a compact CNN classifies the same candidates into the same 13 "
+    "classes; every other stage is unchanged and the user selects the classifier in the interface. Two input "
+    "crops were compared. The *baseline crop* is exactly the 32×64 canvas the HOG features are computed from. "
+    "The *context crop* takes all ink in a fixed window of 3*d* × 9*d* centred on the candidate, flips it so "
+    "the head is at the bottom and resizes it to 32×96 pixels, i.e. a fixed scale of about 10.7 pixels per "
+    "staff space. It was designed for the duration errors of the HOG classifier: a tight crop cuts a beam at the "
+    "box edge and rescales every symbol to fill the canvas, so beam count and thickness are not comparable "
+    "between symbols. The network has three blocks of two 3×3 convolution–batch-normalization–ReLU "
+    "layers followed by 2×2 max pooling (32, 64 and 128 channels), global average pooling, dropout 0.3 and a "
+    "linear layer (288,557 parameters, 1.1 MB). Training and inference build crops with one shared function, "
+    "so the preprocessing is identical in both. The context crop needs the staff space *d* and is therefore "
+    "trained on MUSCIMA++ only; HOMUS symbols have no staff.")
+
 RATIONALE = ("The pipeline deliberately favors classical, hand-engineered computer-vision techniques over an "
-             "end-to-end deep-learning model. This keeps the system trainable and runnable without GPU "
+             "end-to-end deep-learning model. The optional CNN (Section IV-E) replaces only the classifier and keeps the classical stages around it. This keeps the system trainable and runnable without GPU "
              "infrastructure, keeps each stage individually interpretable and debuggable (a property that is "
              "valuable when diagnosing failures on handwritten input), and reduces dependence on very large "
              "labelled datasets, which are scarce for handwritten notation specifically compared to printed "

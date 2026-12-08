@@ -38,3 +38,23 @@ Verification evidence and open judgement calls: [references_verification.md](ref
   polyphony remain.
 - **New end matter**: Data and code availability; AI-assistance disclosure. Author contributions, funding and
   conflict-of-interest statements are left for the authors to fill in — they cannot be stated on your behalf.
+
+## CNN update (December 2026)
+
+All numbers are read from `results/cnn/`, `results/muscima_svm_rerun/`, `results/muscima_cnn/` and
+`results/muscima_cnn_context/` by `report/build_report.py`; see docs/CNN_RESULTS.md for the full tables.
+
+- **Abstract / Conclusion**: one sentence each on the context CNN (end-to-end error 54.6% → 39.7%, lower
+  notehead precision, ~9 ms per crop).
+- **Keywords**: "Convolutional Neural Network" added. **Contributions (I)**: item (v).
+- **Methodology**: new IV-E "Optional CNN Classifier" (baseline vs context crop, architecture); Design
+  Rationale is now IV-F and says the CNN replaces only the classifier.
+- **Experimental setup (VI)**: PyTorch, validation writers, optimizer, augmentation, early stopping.
+- **Results**: new VII-E with Table IV (identical held-out crops, incl. HOMUS), Fig. 5 (quarter/eighth/
+  sixteenth confusion), Table V (full pipeline per classifier), McNemar counts, controlled CPU timing, and
+  the comparison without writer 12. VII-D no longer quotes the earlier "about 20 ms per crop" estimate;
+  the controlled measurement in VII-E is 39.6 ms.
+- **Discussion (VIII)**: "The CNN gain comes from the crop" paragraph; validity notes add single seed, the
+  stopped first CNN run, and that the SVM also trained on the CNN validation writers.
+- **Future work (IX)**: beam-counting and faster-classifier bullets replaced (addressed by the context CNN);
+  rejection threshold, seeds, printed/photo evaluation and end-to-end models listed instead.
