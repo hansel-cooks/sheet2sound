@@ -1,0 +1,8 @@
+MUSCIMA++ train 48396 {'clef_c': 168, 'clef_f': 245, 'clef_g': 344, 'note_eighth': 9139, 'note_half': 1279, 'note_quarter': 5031, 'note_sixteenth': 3403, 'note_whole': 147, 'other': 26289, 'rest_eighth': 978, 'rest_quarter': 686, 'rest_sixteenth': 372, 'rest_wholehalf': 315}
+MUSCIMA++ test 7966 {'clef_c': 27, 'clef_f': 39, 'clef_g': 58, 'note_eighth': 1548, 'note_half': 218, 'note_quarter': 807, 'note_sixteenth': 540, 'note_whole': 24, 'other': 4314, 'rest_eighth': 156, 'rest_quarter': 117, 'rest_sixteenth': 64, 'rest_wholehalf': 54}
+HOMUS train 10240 {'clef_c': 320, 'clef_f': 320, 'clef_g': 320, 'note_eighth': 640, 'note_half': 640, 'note_quarter': 640, 'note_sixteenth': 640, 'note_whole': 320, 'other': 5120, 'rest_eighth': 320, 'rest_quarter': 320, 'rest_sixteenth': 320, 'rest_wholehalf': 320}
+HOMUS test 2560 {'clef_c': 80, 'clef_f': 80, 'clef_g': 80, 'note_eighth': 160, 'note_half': 160, 'note_quarter': 160, 'note_sixteenth': 160, 'note_whole': 80, 'other': 1280, 'rest_eighth': 80, 'rest_quarter': 80, 'rest_sixteenth': 80, 'rest_wholehalf': 80}
+training samples 39227 {np.str_('clef_c'): np.int64(488), np.str_('clef_f'): np.int64(565), np.str_('clef_g'): np.int64(664), np.str_('note_eighth'): np.int64(9779), np.str_('note_half'): np.int64(1919), np.str_('note_quarter'): np.int64(5671), np.str_('note_sixteenth'): np.int64(4043), np.str_('note_whole'): np.int64(467), np.str_('other'): np.int64(12000), np.str_('rest_eighth'): np.int64(1298), np.str_('rest_quarter'): np.int64(1006), np.str_('rest_sixteenth'): np.int64(692), np.str_('rest_wholehalf'): np.int64(635)}
+Fitting 3 folds for each of 9 candidates, totalling 27 fits
+grid search 1366s {'svc__C': 10, 'svc__gamma': 'scale'} cv macro-F1 0.7831
+final fit 781s

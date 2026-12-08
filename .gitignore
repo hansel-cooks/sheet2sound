@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datasets (large, third-party licences) -> scripts/fetch_data.sh
+data/raw/
+data/ext/
+data/features/
+
+# Large / third-party binaries
+models/*.joblib
+tools/
+
+# Third-party ARS skills copy (install from github.com/Imbad0202/academic-research-skills)
+.claude/*
+!.claude/launch.json
+
+# Scratch output
+results/debug/

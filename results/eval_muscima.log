@@ -1,0 +1,42 @@
+CVC-MUSCIMA_W-12_N-04_D-ideal heads gt=147 tp=109 acc=164 t=13.9s
+CVC-MUSCIMA_W-12_N-11_D-ideal heads gt=213 tp=189 acc=226 t=13.2s
+CVC-MUSCIMA_W-12_N-19_D-ideal heads gt=134 tp=102 acc=131 t=8.8s
+CVC-MUSCIMA_W-13_N-02_D-ideal heads gt=133 tp=119 acc=180 t=14.9s
+CVC-MUSCIMA_W-13_N-03_D-ideal heads gt=154 tp=123 acc=191 t=13.5s
+CVC-MUSCIMA_W-13_N-16_D-ideal heads gt=168 tp=141 acc=226 t=15.1s
+CVC-MUSCIMA_W-15_N-10_D-ideal heads gt=235 tp=198 acc=232 t=11.8s
+CVC-MUSCIMA_W-15_N-14_D-ideal heads gt=132 tp=124 acc=153 t=9.1s
+CVC-MUSCIMA_W-15_N-15_D-ideal heads gt=134 tp=114 acc=140 t=12.2s
+CVC-MUSCIMA_W-28_N-05_D-ideal heads gt=152 tp=152 acc=247 t=15.8s
+CVC-MUSCIMA_W-28_N-08_D-ideal heads gt=171 tp=165 acc=252 t=17.1s
+CVC-MUSCIMA_W-28_N-09_D-ideal heads gt=134 tp=132 acc=187 t=7.7s
+CVC-MUSCIMA_W-30_N-06_D-ideal heads gt=107 tp=103 acc=172 t=21.9s
+CVC-MUSCIMA_W-30_N-13_D-ideal heads gt=117 tp=110 acc=172 t=15.2s
+CVC-MUSCIMA_W-30_N-17_D-ideal heads gt=190 tp=174 acc=240 t=17.0s
+CVC-MUSCIMA_W-31_N-01_D-ideal heads gt=157 tp=147 acc=220 t=15.4s
+CVC-MUSCIMA_W-31_N-07_D-ideal heads gt=157 tp=132 acc=183 t=9.6s
+CVC-MUSCIMA_W-31_N-18_D-ideal heads gt=188 tp=176 acc=270 t=22.0s
+CVC-MUSCIMA_W-39_N-12_D-ideal heads gt=188 tp=187 acc=240 t=12.7s
+CVC-MUSCIMA_W-39_N-20_D-ideal heads gt=276 tp=232 acc=296 t=17.0s
+test_pages                       20
+gt_noteheads                     3287
+candidate_recall                 0.9267
+candidates_per_gt_head           2.7137
+notehead_precision               0.7106
+notehead_recall                  0.8911
+notehead_f1                      0.7907
+duration_accuracy_matched        0.7017
+dot_accuracy_matched             0.9870
+dot_recall                       0.8612
+staff_assignment_accuracy        0.9877
+pitch_position_accuracy          0.9157
+pitch_position_within1           0.9803
+gt_tokens                        3165
+e2e_error_rate_full              0.5463
+e2e_error_rate_position          0.3340
+e2e_error_rate_duration          0.4180
+e2e_error_rate_pitchname         0.4114
+staff_count_exact_pages          1.0000
+mean_time_s                      14.1981
+mean_time_stage1_s               1.5213
+mean_time_stage2_s               12.6465

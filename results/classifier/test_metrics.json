@@ -1,0 +1,178 @@
+{
+ "MUSCIMA++": {
+  "n_test": 7966,
+  "n_annotated": 3652,
+  "accuracy_all": 0.7795631433592769,
+  "accuracy_annotated_symbols": 0.7078313253012049,
+  "macro_f1": 0.7456655943501431,
+  "note_duration_accuracy": 0.685049410264584,
+  "per_class": {
+   "note_whole": {
+    "precision": 0.1951219512195122,
+    "recall": 0.3333333333333333,
+    "f1-score": 0.24615384615384617,
+    "support": 24.0
+   },
+   "note_half": {
+    "precision": 0.6653386454183267,
+    "recall": 0.7660550458715596,
+    "f1-score": 0.7121535181236673,
+    "support": 218.0
+   },
+   "note_quarter": {
+    "precision": 0.5582290664100096,
+    "recall": 0.7187112763320942,
+    "f1-score": 0.628385698808234,
+    "support": 807.0
+   },
+   "note_eighth": {
+    "precision": 0.6356769320162696,
+    "recall": 0.7067183462532299,
+    "f1-score": 0.6693178342000612,
+    "support": 1548.0
+   },
+   "note_sixteenth": {
+    "precision": 0.4983388704318937,
+    "recall": 0.5555555555555556,
+    "f1-score": 0.5253940455341506,
+    "support": 540.0
+   },
+   "rest_wholehalf": {
+    "precision": 0.7183098591549296,
+    "recall": 0.9444444444444444,
+    "f1-score": 0.816,
+    "support": 54.0
+   },
+   "rest_quarter": {
+    "precision": 0.82,
+    "recall": 0.7008547008547008,
+    "f1-score": 0.7557603686635944,
+    "support": 117.0
+   },
+   "rest_eighth": {
+    "precision": 0.8181818181818182,
+    "recall": 0.9230769230769231,
+    "f1-score": 0.8674698795180723,
+    "support": 156.0
+   },
+   "rest_sixteenth": {
+    "precision": 0.9615384615384616,
+    "recall": 0.78125,
+    "f1-score": 0.8620689655172413,
+    "support": 64.0
+   },
+   "clef_g": {
+    "precision": 0.9803921568627451,
+    "recall": 0.8620689655172413,
+    "f1-score": 0.9174311926605505,
+    "support": 58.0
+   },
+   "clef_f": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 39.0
+   },
+   "clef_c": {
+    "precision": 0.8695652173913043,
+    "recall": 0.7407407407407407,
+    "f1-score": 0.8,
+    "support": 27.0
+   },
+   "other": {
+    "precision": 0.9539473684210527,
+    "recall": 0.8402874362540566,
+    "f1-score": 0.8935173773724427,
+    "support": 4314.0
+   }
+  }
+ },
+ "HOMUS": {
+  "n_test": 2560,
+  "n_annotated": 1280,
+  "accuracy_all": 0.88125,
+  "accuracy_annotated_symbols": 0.80234375,
+  "macro_f1": 0.8595928580253472,
+  "note_duration_accuracy": 0.7791666666666667,
+  "per_class": {
+   "note_whole": {
+    "precision": 0.9868421052631579,
+    "recall": 0.9375,
+    "f1-score": 0.9615384615384616,
+    "support": 80.0
+   },
+   "note_half": {
+    "precision": 0.8734177215189873,
+    "recall": 0.8625,
+    "f1-score": 0.8679245283018868,
+    "support": 160.0
+   },
+   "note_quarter": {
+    "precision": 0.8525641025641025,
+    "recall": 0.83125,
+    "f1-score": 0.8417721518987342,
+    "support": 160.0
+   },
+   "note_eighth": {
+    "precision": 0.740506329113924,
+    "recall": 0.73125,
+    "f1-score": 0.7358490566037735,
+    "support": 160.0
+   },
+   "note_sixteenth": {
+    "precision": 0.8235294117647058,
+    "recall": 0.6125,
+    "f1-score": 0.7025089605734767,
+    "support": 160.0
+   },
+   "rest_wholehalf": {
+    "precision": 0.9240506329113924,
+    "recall": 0.9125,
+    "f1-score": 0.9182389937106918,
+    "support": 80.0
+   },
+   "rest_quarter": {
+    "precision": 0.9016393442622951,
+    "recall": 0.6875,
+    "f1-score": 0.7801418439716312,
+    "support": 80.0
+   },
+   "rest_eighth": {
+    "precision": 0.8292682926829268,
+    "recall": 0.85,
+    "f1-score": 0.8395061728395061,
+    "support": 80.0
+   },
+   "rest_sixteenth": {
+    "precision": 0.9375,
+    "recall": 0.75,
+    "f1-score": 0.8333333333333334,
+    "support": 80.0
+   },
+   "clef_g": {
+    "precision": 0.9696969696969697,
+    "recall": 0.8,
+    "f1-score": 0.8767123287671232,
+    "support": 80.0
+   },
+   "clef_f": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 80.0
+   },
+   "clef_c": {
+    "precision": 0.9850746268656716,
+    "recall": 0.825,
+    "f1-score": 0.8979591836734694,
+    "support": 80.0
+   },
+   "other": {
+    "precision": 0.8816355810616929,
+    "recall": 0.96015625,
+    "f1-score": 0.9192221391174271,
+    "support": 1280.0
+   }
+  }
+ }
+}

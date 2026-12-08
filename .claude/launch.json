@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sheet2sound-demo",
+      "runtimeExecutable": "C:/coding/fcv/.venv/Scripts/python.exe",
+      "runtimeArgs": ["app.py"],
+      "port": 7860
+    }
+  ]
+}
